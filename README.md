@@ -1,6 +1,6 @@
 <div align="center">
 
-  <h1>📦 Vendor Tracker</h1>
+  <h1> Vendor Tracker</h1>
   <p><b>Enterprise Vendor Management, Workflow Onboarding & Event Check-In System</b></p>
 
   <p>
@@ -16,24 +16,24 @@
 
 ---
 
-## 📌 Overview
+##  Overview
 
 **Vendor Tracker** is a full-featured vendor lifecycle and event tracking platform engineered with **Next.js 14**, **TypeScript**, and **Redux Toolkit**. Designed for operations teams and event managers, it streamlines vendor onboarding with multi-step stepper forms, automated OTP verification, dynamic check-in logging, and a centralized management dashboard.
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
-- 📋 **End-to-End Vendor Onboarding**: Guided multi-step stepper workflow ensuring accurate data collection and compliance.
-- 🔐 **Authentication & Secure OTP**: Role-based access control with secure email/mobile OTP verification routines.
-- 🏢 **Centralized Activity Dashboard**: Real-time overview of active vendors, check-in status, event timelines, and alerts.
-- 🎟️ **Event Check-In & Gate Management**: Instant check-in recording with timestamp logging and status updates.
-- ⚡ **Centralized State Layer**: Global state management powered by **Redux Toolkit** (`@reduxjs/toolkit`) for responsive UI synchronization.
-- 📱 **Mobile & Desktop Responsive**: Clean responsive layouts built with Tailwind CSS.
+-  **End-to-End Vendor Onboarding**: Guided multi-step stepper workflow ensuring accurate data collection and compliance.
+-  **Authentication & Secure OTP**: Role-based access control with secure email/mobile OTP verification routines.
+-  **Centralized Activity Dashboard**: Real-time overview of active vendors, check-in status, event timelines, and alerts.
+-  **Event Check-In & Gate Management**: Instant check-in recording with timestamp logging and status updates.
+-  **Centralized State Layer**: Global state management powered by **Redux Toolkit** (`@reduxjs/toolkit`) for responsive UI synchronization.
+-  **Mobile & Desktop Responsive**: Clean responsive layouts built with Tailwind CSS.
 
 ---
 
-## 🏗️ Architecture & Directory Structure
+##  Architecture & Directory Structure
 
 ```text
 src/
@@ -55,7 +55,7 @@ src/
 
 ---
 
-## 🚀 Quickstart & Local Setup
+##  Quickstart & Local Setup
 
 ### 1. Prerequisites
 - **Node.js**: v18.0 or higher
@@ -80,13 +80,13 @@ Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
 ---
 
-## 🌐 Live Deployment
+##  Live Deployment
 
 * **Live Demo**: [https://vendor-tracker.vercel.app](https://vendor-tracker.vercel.app)
 
 ---
 
-## 👤 Author
+##  Author
 
 **Kunal Gupta**
 * Website: [Portfolio](https://portfolio-website-chi-gilt.vercel.app)
