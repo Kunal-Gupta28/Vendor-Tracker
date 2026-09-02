@@ -1,55 +1,94 @@
-# Vendor Tracker
+<div align="center">
 
-A workflow-oriented vendor-management application for registering vendors, recording events, onboarding users, and tracking check-ins.
+  <h1>📦 Vendor Tracker</h1>
+  <p><b>Enterprise Vendor Management, Workflow Onboarding & Event Check-In System</b></p>
 
-## Live demo
+  <p>
+    <a href="https://vendor-tracker.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel" alt="Live Demo"/></a>
+    <img src="https://img.shields.io/badge/Next.js-14-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js"/>
+    <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18"/>
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+    <img src="https://img.shields.io/badge/Redux_Toolkit-State-764ABC?style=for-the-badge&logo=redux&logoColor=white" alt="Redux Toolkit"/>
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS"/>
+  </p>
 
-[Open the live app](https://vendor-tracker.vercel.app/)
+</div>
 
-## Features
+---
 
-- Vendor workflow and event tracking
-- Guided setup, sign-up, sign-in, and OTP routes
-- Dashboard for day-to-day activity
-- Check-in flow
-- Responsive interface built with reusable components and Redux state
+## 📌 Overview
 
-## Tech stack
+**Vendor Tracker** is a full-featured vendor lifecycle and event tracking platform engineered with **Next.js 14**, **TypeScript**, and **Redux Toolkit**. Designed for operations teams and event managers, it streamlines vendor onboarding with multi-step stepper forms, automated OTP verification, dynamic check-in logging, and a centralized management dashboard.
 
-Next.js 14 · React 18 · TypeScript · Redux Toolkit · Tailwind CSS · Vercel
+---
 
-## Architecture
+## ✨ Key Features
+
+- 📋 **End-to-End Vendor Onboarding**: Guided multi-step stepper workflow ensuring accurate data collection and compliance.
+- 🔐 **Authentication & Secure OTP**: Role-based access control with secure email/mobile OTP verification routines.
+- 🏢 **Centralized Activity Dashboard**: Real-time overview of active vendors, check-in status, event timelines, and alerts.
+- 🎟️ **Event Check-In & Gate Management**: Instant check-in recording with timestamp logging and status updates.
+- ⚡ **Centralized State Layer**: Global state management powered by **Redux Toolkit** (`@reduxjs/toolkit`) for responsive UI synchronization.
+- 📱 **Mobile & Desktop Responsive**: Clean responsive layouts built with Tailwind CSS.
+
+---
+
+## 🏗️ Architecture & Directory Structure
 
 ```text
 src/
 ├── app/
-│   ├── api/           # Setup, authentication, OTP, and check-in endpoints
-│   ├── (auth)/        # Authentication routes
-│   └── dashboard/     # Main application dashboard
-├── components/        # Navbar and stepper UI
-└── store/             # Redux store and event slice
+│   ├── api/           # API routes (setup, auth, OTP verification, check-in)
+│   ├── (auth)/        # Authentication & OTP verification pages
+│   └── dashboard/     # Operations dashboard & vendor tables
+├── components/        # Reusable Stepper UI, Navbar, Vendor Cards, Modals
+├── store/             # Redux Store configuration, eventSlice, vendorSlice
+└── types/             # TypeScript definitions for Vendors, Events, and Auth
 ```
 
-## Run locally
+### **Core Stack**
+* **Framework**: Next.js 14 (App Router)
+* **Language**: TypeScript
+* **State Management**: Redux Toolkit & React-Redux
+* **Styling**: Tailwind CSS
+* **Deployment**: Vercel
 
+---
+
+## 🚀 Quickstart & Local Setup
+
+### 1. Prerequisites
+- **Node.js**: v18.0 or higher
+- **npm** / **yarn** / **pnpm**
+
+### 2. Clone the Repository
 ```bash
 git clone https://github.com/Kunal-Gupta28/Vendor-Tracker.git
 cd Vendor-Tracker
-npm install
-npm run dev
 ```
 
-Open `http://localhost:3000`.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-## Scripts
+### 4. Start Development Server
+```bash
+npm run dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start local development |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint |
+---
 
-## Environment variables
+## 🌐 Live Deployment
 
-No environment variables are currently required for local development. If you add an external OTP, database, or email provider, put credentials in `.env.local` and document a matching `.env.example`—never commit secrets.
+* **Live Demo**: [https://vendor-tracker.vercel.app](https://vendor-tracker.vercel.app)
+
+---
+
+## 👤 Author
+
+**Kunal Gupta**
+* Website: [Portfolio](https://portfolio-website-chi-gilt.vercel.app)
+* GitHub: [@Kunal-Gupta28](https://github.com/Kunal-Gupta28)
+* Email: [kunal.gmail.91165@gmail.com](mailto:kunal.gmail.91165@gmail.com)
