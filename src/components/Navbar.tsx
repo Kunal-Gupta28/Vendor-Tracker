@@ -6,75 +6,48 @@ import { useRouter, usePathname } from "next/navigation";
 
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const pathname = usePathname();
-
-  // Check auth status on load and when route changes or auth changes
   useEffect(() => {
-    const checkAuth = () => {
-      const auth = sessionStorage.getItem("isAuth") === "true";
-      setIsLoggedIn(auth);
-    };
-
-    // initial check
+    const checkAuth = () => setIsLoggedIn(sessionStorage.getItem("isAuth") === "true");
     checkAuth();
-
-    // update on cross-tab storage changes
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === "isAuth") checkAuth();
-    };
-
-    // custom event for same-window updates
-    const onAuthChange = () => checkAuth();
-
+    const onStorage = (event: StorageEvent) => { if (event.key === "isAuth") checkAuth(); };
     window.addEventListener("storage", onStorage);
-    window.addEventListener("authChange", onAuthChange);
-
+    window.addEventListener("authChange", checkAuth);
     return () => {
       window.removeEventListener("storage", onStorage);
-      window.removeEventListener("authChange", onAuthChange);
+      window.removeEventListener("authChange", checkAuth);
     };
   }, [pathname]);
 
-  // Logout handler
   const handleLogout = () => {
     sessionStorage.removeItem("isAuth");
     setIsLoggedIn(false);
-    try {
-      window.dispatchEvent(new Event("authChange"));
-    } catch {}
+    window.dispatchEvent(new Event("authChange"));
     router.push("/signin");
   };
 
   return (
-    <header className="w-full fixed top-0 z-50 border-b bg-gradient-to-r from-white to-gray-50 shadow-sm">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-tighter hover:opacity-80 transition">
-          <span className="text-indigo-600">📍</span>
-          <span>Event<span className="text-indigo-600">Tracker</span></span>
+    <header className="fixed top-0 z-50 w-full border-b border-[#e3e8e4] bg-white/95 backdrop-blur-sm">
+      <nav className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-5 sm:px-8" aria-label="Main navigation">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Fieldnote home">
+          <span className="grid h-8 w-8 place-items-center rounded-[9px] bg-[#247553] text-sm font-bold text-white">F</span>
+          <span className="text-[17px] font-semibold tracking-[-0.04em] text-[#18221d]">fieldnote<span className="ml-1 text-[#849087]">/ vendors</span></span>
         </Link>
-
-        {/* Auth actions */}
         <div className="flex items-center gap-3">
           {isLoggedIn ? (
             <>
-              <span className="text-sm text-gray-600 font-medium">Vendor</span>
-              <button
-                onClick={handleLogout}
-                className="rounded-lg bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 shadow-sm transition hover:shadow-md"
-              >
-                Logout
-              </button>
+              <Link href="/dashboard" className={`hidden rounded-lg px-3 py-2 text-sm font-medium sm:block ${pathname === "/dashboard" ? "text-[#247553]" : "text-[#68736c] hover:text-[#18221d]"}`}>Operations</Link>
+              <span className="hidden h-5 w-px bg-[#e3e8e4] sm:block" />
+              <span className="text-sm font-medium text-[#68736c]">Vendor account</span>
+              <button onClick={handleLogout} className="rounded-lg border border-[#dce3dd] px-3.5 py-2 text-sm font-semibold text-[#344139] hover:bg-[#f5f7f4]">Sign out</button>
             </>
           ) : (
-            <Link
-              href="/signin"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 shadow-sm transition hover:shadow-md"
-            >
-              Sign in
-            </Link>
+            <>
+              <Link href="/signin" className="px-3 py-2 text-sm font-semibold text-[#344139] hover:text-[#247553]">Sign in</Link>
+              <Link href="/signup" className="rounded-lg bg-[#247553] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1d6044]">Create account</Link>
+            </>
           )}
         </div>
       </nav>

@@ -1,32 +1,71 @@
 'use client';
 
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import { finishSetup } from '@/store/eventSlice';
+import { RootState } from '@/store/store';
+import Image from 'next/image';
 
 export default function Setup() {
   const dispatch = useDispatch();
   const router = useRouter();
+  const { hydrated, eventStarted, setupDone } = useSelector((state: RootState) => state.event);
 
   const [preSetupPhoto, setPreSetupPhoto] = useState<File | null>(null);
   const [postSetupPhoto, setPostSetupPhoto] = useState<File | null>(null);
+  const [preSetupPreview, setPreSetupPreview] = useState<string | null>(null);
+  const [postSetupPreview, setPostSetupPreview] = useState<string | null>(null);
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (sessionStorage.getItem('isAuth') !== 'true') router.replace('/signin');
+    else if (!eventStarted || (setupDone && !loading)) router.replace('/dashboard');
+  }, [hydrated, eventStarted, setupDone, loading, router]);
+
+  useEffect(() => {
+    if (!preSetupPhoto) { setPreSetupPreview(null); return; }
+    const url = URL.createObjectURL(preSetupPhoto);
+    setPreSetupPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [preSetupPhoto]);
+
+  useEffect(() => {
+    if (!postSetupPhoto) { setPostSetupPreview(null); return; }
+    const url = URL.createObjectURL(postSetupPhoto);
+    setPostSetupPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [postSetupPhoto]);
 
   const handlePhotoChange = (
     e: React.ChangeEvent<HTMLInputElement>,
     setter: React.Dispatch<React.SetStateAction<File | null>>
   ) => {
-    setter(e.target.files?.[0] || null);
+    const file = e.target.files?.[0] || null;
+    setError('');
+    if (!file) { setter(null); return; }
+    if (!file.type.startsWith('image/')) {
+      setter(null);
+      e.target.value = '';
+      setError('Choose an image file for both setup photos.');
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setter(null);
+      e.target.value = '';
+      setError('Each setup photo must be smaller than 10 MB.');
+      return;
+    }
+    setter(file);
   };
 
   const handleSubmit = async () => {
-    if (!preSetupPhoto || !postSetupPhoto) {
-      alert('Please upload both pre-setup and post-setup photos');
-      return;
-    }
+    if (!preSetupPhoto || !postSetupPhoto || loading) return;
 
+    setError('');
     setLoading(true);
 
     try {
@@ -41,7 +80,8 @@ export default function Setup() {
       });
 
       if (!res.ok) {
-        alert('Setup upload failed');
+        const result = await res.json().catch(() => null);
+        setError(result?.message || 'Setup upload failed. Try again.');
         setLoading(false);
         return;
       }
@@ -50,26 +90,26 @@ export default function Setup() {
       router.push('/complete');
     } catch (error) {
       console.error('Setup error:', error);
-      alert('Error uploading setup details');
+      setError('We couldn’t connect. Check your connection and try again.');
       setLoading(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-cyan-50 to-blue-50 p-6 pt-24">
+    <main className="page-shell">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-10">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Event Setup</h1>
-          <p className="text-gray-600 text-lg">Upload setup photos and add notes for completion</p>
+          <h1 className="text-3xl font-semibold tracking-[-.04em] text-[#18221d] mb-2">Event Setup</h1>
+          <p className="text-[#718077] text-base">Upload setup photos and add notes for completion</p>
         </div>
 
         {/* Main Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="surface p-6 sm:p-8">
           {/* Pre-Setup Section */}
           <div className="mb-10">
-            <label className="block text-lg font-bold text-gray-900 mb-4">
-              <span className="mr-2">📸</span>Pre-Setup Photo
+            <label htmlFor="pre-setup-input" className="block text-sm font-semibold text-[#344139] mb-4">
+              <span className="mr-2">01</span>Pre-Setup Photo
             </label>
             <p className="text-sm text-gray-600 mb-4">Take a photo before beginning the setup</p>
 
@@ -86,22 +126,25 @@ export default function Setup() {
                 className={`block border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition ${
                   preSetupPhoto
                     ? "border-green-300 bg-green-50"
-                    : "border-indigo-300 hover:border-indigo-600 hover:bg-indigo-50"
+                    : "border-[#cddbd0] hover:border-[#247553] hover:bg-[#f4f8f4]"
                 }`}
               >
-                <span className="text-3xl mb-2 block">{preSetupPhoto ? "✓" : "📷"}</span>
+                <span className="text-3xl mb-2 block">{preSetupPhoto ? "✓" : "＋"}</span>
                 <p className="font-semibold text-gray-900">
                   {preSetupPhoto ? preSetupPhoto.name : "Click to upload photo"}
                 </p>
               </label>
             </div>
 
-            {preSetupPhoto && (
+            {preSetupPhoto && preSetupPreview && (
               <div className="mt-4">
-                <img
-                  src={URL.createObjectURL(preSetupPhoto)}
+                <Image
+                  src={preSetupPreview}
                   alt="Pre-setup preview"
-                  className="w-full h-40 object-cover rounded-xl shadow-md"
+                  width={1200}
+                  height={400}
+                  unoptimized
+                  className="h-40 w-full rounded-xl object-cover shadow-md"
                 />
               </div>
             )}
@@ -109,7 +152,7 @@ export default function Setup() {
 
           {/* Post-Setup Section */}
           <div className="mb-10">
-            <label className="block text-lg font-bold text-gray-900 mb-4">
+            <label htmlFor="post-setup-input" className="block text-sm font-semibold text-[#344139] mb-4">
               <span className="mr-2">✓</span>Post-Setup Photo
             </label>
             <p className="text-sm text-gray-600 mb-4">Take a photo after completing the setup</p>
@@ -127,22 +170,25 @@ export default function Setup() {
                 className={`block border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition ${
                   postSetupPhoto
                     ? "border-green-300 bg-green-50"
-                    : "border-indigo-300 hover:border-indigo-600 hover:bg-indigo-50"
+                    : "border-[#cddbd0] hover:border-[#247553] hover:bg-[#f4f8f4]"
                 }`}
               >
-                <span className="text-3xl mb-2 block">{postSetupPhoto ? "✓" : "📷"}</span>
+                <span className="text-3xl mb-2 block">{postSetupPhoto ? "✓" : "＋"}</span>
                 <p className="font-semibold text-gray-900">
                   {postSetupPhoto ? postSetupPhoto.name : "Click to upload photo"}
                 </p>
               </label>
             </div>
 
-            {postSetupPhoto && (
+            {postSetupPhoto && postSetupPreview && (
               <div className="mt-4">
-                <img
-                  src={URL.createObjectURL(postSetupPhoto)}
+                <Image
+                  src={postSetupPreview}
                   alt="Post-setup preview"
-                  className="w-full h-40 object-cover rounded-xl shadow-md"
+                  width={1200}
+                  height={400}
+                  unoptimized
+                  className="h-40 w-full rounded-xl object-cover shadow-md"
                 />
               </div>
             )}
@@ -150,8 +196,8 @@ export default function Setup() {
 
           {/* Notes Section */}
           <div className="mb-10">
-            <label htmlFor="notes" className="block text-lg font-bold text-gray-900 mb-4">
-              <span className="mr-2">📝</span>Optional Notes
+            <label htmlFor="notes" className="block text-sm font-semibold text-[#344139] mb-4">
+              <span className="mr-2">03</span>Optional Notes
             </label>
             <p className="text-sm text-gray-600 mb-4">Add any remarks or observations about the setup</p>
 
@@ -159,37 +205,15 @@ export default function Setup() {
               id="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
+              maxLength={5000}
               placeholder="Type your notes here... (optional)"
-              className="w-full border-2 border-gray-300 rounded-xl px-4 py-4 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none bg-gray-50"
+              className="w-full border border-[#d8dfd9] rounded-lg px-4 py-4 focus:ring-2 focus:ring-[#247553] focus:border-transparent transition resize-none bg-gray-50"
               rows={4}
             />
-            <p className="text-xs text-gray-500 mt-2">{notes.length} characters</p>
+            <p className="mt-2 text-xs text-gray-500" aria-live="polite">{notes.length} / 5,000 characters</p>
           </div>
 
-          {/* Photos Preview Grid */}
-          {(preSetupPhoto || postSetupPhoto) && (
-            <div className="mb-10">
-              <p className="text-sm font-semibold text-gray-700 mb-4">📸 Photos Summary</p>
-              <div className="grid grid-cols-2 gap-4">
-                {preSetupPhoto && (
-                  <div className="bg-gray-50 rounded-xl p-4 text-center">
-                    <p className="text-xs font-bold text-gray-600 mb-2">Before Setup</p>
-                    <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
-                      <span className="text-2xl">✓</span>
-                    </div>
-                  </div>
-                )}
-                {postSetupPhoto && (
-                  <div className="bg-gray-50 rounded-xl p-4 text-center">
-                    <p className="text-xs font-bold text-gray-600 mb-2">After Setup</p>
-                    <div className="bg-gray-200 rounded-lg h-24 flex items-center justify-center">
-                      <span className="text-2xl">✓</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
+          {error && <p role="alert" className="mb-5 rounded-lg border border-[#efd8d4] bg-[#fcf4f2] px-3 py-2.5 text-xs text-[#9b4c40]">{error}</p>}
 
           {/* Submit Button */}
           <button
@@ -198,12 +222,12 @@ export default function Setup() {
             className={`w-full py-4 rounded-xl font-bold text-lg transition shadow-lg flex items-center justify-center gap-2 ${
               !preSetupPhoto || !postSetupPhoto || loading
                 ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                : "bg-gradient-to-r from-indigo-600 to-indigo-700 text-white hover:shadow-xl"
+                : "bg-[#247553] text-white hover:shadow-xl"
             }`}
           >
             {loading ? (
               <>
-                <span className="animate-spin">⏳</span>
+                <span aria-hidden="true" className="animate-pulse">•••</span>
                 Uploading...
               </>
             ) : (

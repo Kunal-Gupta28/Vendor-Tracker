@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -10,135 +9,30 @@ export default function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!username || !password || password !== confirmPassword) return;
-
-    setLoading(true);
-
-    try {
-      const res = await fetch("/api/auth/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username,
-          password,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        alert(data.message);
-        setLoading(false);
-        return;
-      }
-
-      alert(data.message);
-      router.push("/signin");
-    } catch (error) {
-      console.error("Signup failed:", error);
-      setLoading(false);
-    }
-  };
-
+  const [error, setError] = useState("");
   const passwordMatch = password === confirmPassword && confirmPassword !== "";
-  const isFormValid = username && password && confirmPassword && passwordMatch;
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center px-4 py-8">
-      <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
-        {/* Icon */}
-        <div className="w-14 h-14 bg-gradient-to-br from-green-100 to-green-50 rounded-xl flex items-center justify-center mb-6 mx-auto shadow-md">
-          <span className="text-3xl">🚀</span>
-        </div>
-
-        {/* heading */}
-        <h1 className="text-3xl font-bold mb-2 text-center text-gray-900">Create Account</h1>
-
-        {/* subheading */}
-        <p className="text-gray-600 mb-8 text-center text-sm">Join us to start managing your events</p>
-
-        {/* form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* username input field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Username</label>
-            <input
-              type="text"
-              placeholder="Choose a username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition bg-gray-50"
-            />
-          </div>
-
-          {/* password input field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
-            <input
-              type="password"
-              placeholder="Create a strong password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition bg-gray-50"
-            />
-          </div>
-
-          {/* confirm password input field */}
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
-            <div className="relative">
-              <input
-                type="password"
-                placeholder="Confirm your password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition bg-gray-50"
-              />
-              {confirmPassword && (
-                <span className={`absolute right-3 top-3 text-xl ${passwordMatch ? "✓" : "✗"}`}>
-                  {passwordMatch ? "✓" : "✗"}
-                </span>
-              )}
-            </div>
-            {confirmPassword && !passwordMatch && (
-              <p className="text-red-500 text-xs mt-1 font-medium">Passwords don't match</p>
-            )}
-          </div>
-
-          {/* create button */}
-          <button
-            type="submit"
-            disabled={!isFormValid || loading}
-            className="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 rounded-xl font-semibold hover:shadow-lg disabled:opacity-50 transition shadow-md mt-6"
-          >
-            {loading ? "Creating account..." : "Create Account"}
-          </button>
-        </form>
-
-        {/* divider */}
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-2 bg-white text-gray-500">Already have an account?</span>
-          </div>
-        </div>
-
-        {/* navigate to signin page */}
-        <p className="text-center text-gray-600 text-sm">
-          Sign in{" "}
-          <Link href="/signin" className="text-indigo-600 font-semibold hover:text-indigo-700 transition">
-            here
-          </Link>
-        </p>
-      </div>
-    </div>
-  );
+  const valid = Boolean(username && password && passwordMatch);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault(); if (!valid) return; setError(""); setLoading(true);
+    try {
+      const res = await fetch("/api/auth/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username, password }) });
+      const data = await res.json();
+      if (!res.ok) { setError(data.message || "We couldn’t create your account. Try again."); setLoading(false); return; }
+      router.push("/signin?created=1");
+    } catch { setError("We couldn’t connect. Check your connection and try again."); setLoading(false); }
+  };
+  return <main className="page-shell flex items-start justify-center sm:items-center"><div className="w-full max-w-[460px]">
+    <Link href="/" className="mb-6 inline-flex items-center gap-2 text-xs font-medium text-[#718077] hover:text-[#247553]">← Back to fieldnote</Link>
+    <section className="surface px-6 py-7 sm:px-9 sm:py-9">
+      <p className="eyebrow">Get started</p><h1 className="mt-3 text-[29px] font-semibold tracking-[-.045em] text-[#18221d]">Create your account</h1><p className="mt-2 text-sm leading-6 text-[#718077]">Set up access for your vendor operations workspace.</p>
+      <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+        <div><label htmlFor="username" className="mb-2 block text-xs font-semibold text-[#46534a]">Username</label><input id="username" autoComplete="username" minLength={3} maxLength={32} type="text" placeholder="Choose a username" value={username} onChange={(e) => setUsername(e.target.value)} required className="field-control" /></div>
+        <div><label htmlFor="password" className="mb-2 block text-xs font-semibold text-[#46534a]">Password</label><input id="password" autoComplete="new-password" minLength={8} type="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} required className="field-control" /></div>
+        <div><label htmlFor="confirmPassword" className="mb-2 block text-xs font-semibold text-[#46534a]">Confirm password</label><input id="confirmPassword" autoComplete="new-password" type="password" placeholder="Enter your password again" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required className="field-control" />{confirmPassword && <p className={`mt-2 text-xs ${passwordMatch ? "text-[#247553]" : "text-[#9b4c40]"}`}>{passwordMatch ? "Passwords match" : "Passwords don’t match yet"}</p>}</div>
+        {error && <p role="alert" className="rounded-lg border border-[#efd8d4] bg-[#fcf4f2] px-3 py-2.5 text-xs text-[#9b4c40]">{error}</p>}
+        <button type="submit" disabled={!valid || loading} className="w-full rounded-lg bg-[#247553] py-3 text-sm font-semibold text-white hover:bg-[#1d6044] disabled:cursor-not-allowed disabled:opacity-50">{loading ? "Creating account…" : "Create account"}<span className="ml-2">→</span></button>
+      </form>
+      <div className="mt-6 border-t border-[#edf0ed] pt-5 text-center text-xs text-[#718077]">Already have an account? <Link href="/signin" className="font-semibold text-[#247553] hover:text-[#1d6044]">Sign in</Link></div>
+    </section>
+  </div></main>;
 }

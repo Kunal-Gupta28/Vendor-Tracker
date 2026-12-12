@@ -1,127 +1,72 @@
 import Link from "next/link";
 
+const stages = ["Arrival logged", "Identity verified", "Setup recorded", "Event closed"];
+
 export default function Page() {
-  const features = [
-    {
-      icon: "📸",
-      title: "Photo & Location Check-In",
-      description: "Capture arrival photo with GPS coordinates"
-    },
-    {
-      icon: "🔐",
-      title: "OTP Verification",
-      description: "Secure customer verification with one-time passwords"
-    },
-    {
-      icon: "⚙️",
-      title: "Event Setup Progress",
-      description: "Track setup with before & after photos"
-    },
-    {
-      icon: "✓",
-      title: "Real-time Status Tracking",
-      description: "Monitor event progress with visual stepper"
-    },
-    {
-      icon: "📊",
-      title: "Performance Metrics",
-      description: "View detailed event completion data"
-    },
-    {
-      icon: "🎯",
-      title: "Completion Confirmation",
-      description: "Final verification to close events"
-    }
-  ];
-
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600">
-      {/* Header */}
-      <div className="min-h-screen flex items-center justify-center text-white px-6 relative overflow-hidden">
-        {/* Background Decoration */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -mr-48 -mt-48"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-white/10 rounded-full -ml-48 -mb-48"></div>
-        </div>
-
-        <div className="max-w-4xl text-center relative z-10">
-          {/* Logo */}
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <span className="text-5xl">📍</span>
-            <h2 className="text-4xl font-bold">EventTracker</h2>
-          </div>
-
-          {/* heading */}
-          <h1 className="text-5xl md:text-6xl font-black mb-6 leading-tight">
-            Vendor Event<br />Management Made<br /><span className="bg-gradient-to-r from-yellow-200 to-pink-200 bg-clip-text text-transparent">Simple</span>
-          </h1>
-
-          {/* sub heading */}
-          <p className="text-xl md:text-2xl text-indigo-100 mb-10 max-w-2xl mx-auto font-light">
-            A complete tracking solution for vendor check-ins, OTP verification, setup progress, and event completion — all in one intuitive platform.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Link
-              href="/signin"
-              className="bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold hover:bg-yellow-50 transition shadow-lg hover:shadow-xl text-lg"
-            >
-              Get Started
-            </Link>
-            <Link
-              href="/signup"
-              className="border-2 border-white text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition text-lg"
-            >
-              Create Account
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto">
-            <div>
-              <p className="text-3xl font-bold">100%</p>
-              <p className="text-indigo-100 text-sm">Reliable</p>
+    <main className="min-h-screen bg-[#f5f7f4] pt-[68px]">
+      <section className="relative overflow-hidden border-b border-[#e3e8e4] bg-[#f5f7f4]">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[.92fr_1.08fr] lg:gap-20 lg:py-28">
+          <div className="relative z-10 max-w-[560px]">
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#dce5de] bg-white px-3 py-1.5 text-xs font-semibold text-[#42614e]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#247553]" />
+              FIELD OPERATIONS · VENDOR WORKFLOWS
             </div>
-            <div>
-              <p className="text-3xl font-bold">Real-time</p>
-              <p className="text-indigo-100 text-sm">Tracking</p>
+            <h1 className="max-w-[580px] text-[44px] font-semibold leading-[1.04] tracking-[-.055em] text-[#18221d] sm:text-[62px]">A better way to run event day.</h1>
+            <p className="mt-6 max-w-[470px] text-[17px] leading-7 text-[#68736c]">One clear record for every vendor arrival, verification, setup, and sign-off. Your team knows what’s done and what needs attention.</p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/signup" className="rounded-lg bg-[#247553] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1d6044]">Set up your workspace <span aria-hidden="true" className="ml-2">→</span></Link>
+              <Link href="/signin" className="rounded-lg border border-[#d8dfd9] bg-white px-5 py-3 text-sm font-semibold text-[#344139] hover:border-[#aebbb1]">Sign in</Link>
             </div>
-            <div>
-              <p className="text-3xl font-bold">Secure</p>
-              <p className="text-indigo-100 text-sm">& Safe</p>
+            <div className="mt-10 flex items-center gap-3 text-[13px] text-[#68736c]">
+              <span className="flex -space-x-2" aria-hidden="true"><span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#f5f7f4] bg-[#dae7dd] text-[10px] font-semibold text-[#345c43]">OP</span><span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#f5f7f4] bg-[#e8e6d8] text-[10px] font-semibold text-[#675f3e]">VM</span><span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#f5f7f4] bg-[#dce5eb] text-[10px] font-semibold text-[#425e6d]">EV</span></span>
+              Made for the people keeping things moving
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Features Section */}
-      <div className="bg-white py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Powerful Features</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Everything you need to manage vendor events efficiently</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <div key={index} className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-8 hover:shadow-lg transition">
-                <span className="text-4xl mb-4 block">{feature.icon}</span>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-                <p className="text-gray-600">{feature.description}</p>
+          <div className="relative mx-auto w-full max-w-[590px] lg:ml-auto">
+            <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#e5eee6] blur-2xl" />
+            <div className="relative overflow-hidden rounded-[20px] border border-[#dfe6e0] bg-white shadow-[0_24px_70px_rgba(33,53,39,.10)]">
+              <div className="flex items-center justify-between border-b border-[#edf0ed] px-6 py-4">
+                <div><p className="text-[11px] font-semibold uppercase tracking-[.12em] text-[#8a958d]">Today · Saturday, 14 June</p><p className="mt-1 text-sm font-semibold text-[#26342b]">Riverside Market</p></div>
+                <span className="rounded-md bg-[#eaf3ed] px-2.5 py-1.5 text-[11px] font-semibold text-[#247553]">LIVE EVENT</span>
               </div>
-            ))}
+              <div className="grid grid-cols-3 divide-x divide-[#edf0ed] border-b border-[#edf0ed]">
+                <div className="px-5 py-5"><p className="text-[11px] text-[#849087]">Vendors</p><p className="mt-1 text-[26px] font-semibold tracking-[-.04em] text-[#26342b]">24</p></div>
+                <div className="px-5 py-5"><p className="text-[11px] text-[#849087]">On site</p><p className="mt-1 text-[26px] font-semibold tracking-[-.04em] text-[#247553]">18</p></div>
+                <div className="px-5 py-5"><p className="text-[11px] text-[#849087]">To arrive</p><p className="mt-1 text-[26px] font-semibold tracking-[-.04em] text-[#26342b]">6</p></div>
+              </div>
+              <div className="px-6 py-5">
+                <div className="mb-4 flex items-center justify-between"><p className="text-sm font-semibold text-[#26342b]">Event run sheet</p><span className="text-xs text-[#89948c]">18 of 24 checked in</span></div>
+                <div className="space-y-0">
+                  {stages.map((stage, index) => <div key={stage} className="flex items-center gap-4 border-t border-[#f0f2f0] py-3.5 first:border-0">
+                    <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-semibold ${index < 2 ? "bg-[#247553] text-white" : index === 2 ? "border border-[#93b69e] bg-[#f4f8f4] text-[#247553]" : "bg-[#f0f2f0] text-[#9ba49d]"}`}>{index < 2 ? "✓" : `0${index + 1}`}</span>
+                    <div className="flex-1"><p className={`text-sm font-medium ${index < 2 ? "text-[#344139]" : "text-[#78847b]"}`}>{stage}</p><p className="mt-0.5 text-xs text-[#98a199]">{["Arrival photo and location saved", "Customer code confirmed", "Before and after photos", "Final confirmation"][index]}</p></div>
+                    <span className={`text-[11px] font-medium ${index < 2 ? "text-[#247553]" : "text-[#9aa39c]"}`}>{index < 2 ? "Complete" : index === 2 ? "Next up" : "Waiting"}</span>
+                  </div>)}
+                </div>
+              </div>
+              <div className="flex items-center justify-between bg-[#f8faf8] px-6 py-3.5"><span className="text-xs text-[#718077]">Last update <span className="font-medium text-[#344139]">2 minutes ago</span></span><span className="text-xs font-medium text-[#247553]">View event record →</span></div>
+            </div>
+            <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-[#e1e7e1] bg-white px-4 py-3 shadow-lg sm:block"><p className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#849087]">Check-in captured</p><p className="mt-1 text-sm font-semibold text-[#344139]">North Gate · 09:42</p></div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Footer */}
-      <div className="bg-gray-900 text-white py-12 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="mb-2">Built with <span className="text-pink-400">♥</span> for vendors</p>
-          <p className="text-gray-400 text-sm">Next.js • TypeScript • Redux • Tailwind CSS</p>
+      <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-20">
+        <div className="grid gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
+          <div><p className="eyebrow">A calmer event day</p><h2 className="mt-4 max-w-sm text-3xl font-semibold leading-tight tracking-[-.04em] text-[#18221d]">The details that keep an event on track.</h2></div>
+          <div className="grid gap-x-10 sm:grid-cols-2">
+            {[
+              ["01", "A reliable arrival record", "Capture a check-in photo and location together, so the team has a clear record of who arrived and when."],
+              ["02", "Verification at the right time", "Confirm the vendor with a one-time code before the setup work begins."],
+              ["03", "Before and after, documented", "Keep setup photos and field notes with the event instead of chasing updates across chats."],
+              ["04", "One view of progress", "See the next action and completed steps at a glance, from the first arrival to final sign-off."],
+            ].map(([number, title, description]) => <article key={number} className="border-t border-[#dfe5df] py-5 sm:py-6"><p className="text-xs font-semibold tabular-nums text-[#247553]">{number}</p><h3 className="mt-3 text-[16px] font-semibold text-[#26342b]">{title}</h3><p className="mt-2 max-w-[38ch] text-sm leading-6 text-[#738077]">{description}</p></article>)}
+          </div>
         </div>
-      </div>
+      </section>
+      <footer className="border-t border-[#e3e8e4] bg-white"><div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-5 py-6 text-xs text-[#849087] sm:flex-row sm:items-center sm:justify-between sm:px-8"><span className="font-semibold tracking-[-.02em] text-[#59665d]">fieldnote / vendors</span><span>Event operations, clearly accounted for.</span></div></footer>
     </main>
   );
 }
