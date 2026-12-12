@@ -139,6 +139,21 @@ test('the landing page fits a mobile viewport without horizontal overflow', asyn
   await expect(page.getByRole('link', { name: 'Set up your workspace' })).toBeVisible();
 });
 
+test('sign-in explains the disabled state and can fill demo credentials', async ({ page }) => {
+  await page.goto('/signin');
+  const signIn = page.getByRole('button', { name: /sign in to workspace/i });
+  await expect(signIn).toBeDisabled();
+  await expect(page.getByText('Enter both fields to continue, or fill the demo account below.')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Fill demo credentials' }).click();
+  await expect(page.getByLabel('Username')).toHaveValue('admin');
+  await expect(page.getByLabel('Password')).toHaveValue('1234');
+  await expect(signIn).toBeEnabled();
+  await signIn.click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole('heading', { name: 'Event overview' })).toBeVisible();
+});
+
 test('private routes require sign-in', async ({ page }) => {
   for (const path of ['/dashboard', '/check-in', '/otp', '/setup', '/complete']) {
     await page.goto(path);
